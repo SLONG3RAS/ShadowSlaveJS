@@ -13,6 +13,7 @@
 - [x] Ajouter les tests unitaires et contrôleur dans `tests/perso/` (`node --test`)
 - [x] Mettre en place Swagger UI (`/swagger-ui`), `swagger.json`, CI GitHub Actions (`check-api`) et hook `pre-push`
 - [x] Rédiger le `README.md` complet et les 6 guides PDF détaillés (`docs/procedures/`)
+- [x] Ajouter `.gitmessage` (Conventional Commits détaillés), `AGENTS.md` et nettoyer les anciennes branches mergées
 
 ---
 
@@ -25,18 +26,18 @@
 
 ## À faire — Back-end API
 
-### `feat/perso-recherche-pagination` — Recherche, filtres et pagination
+### `feat/perso-recherche` — Recherche, filtres et pagination (`#6`)
 - [ ] Ajouter la recherche par `nom` et `surnoms` (`GET /api/perso?search=Sunny`)
 - [ ] Ajouter des filtres combinables (`rangAme`, `rangAspect`, `affiliation`)
 - [ ] Ajouter la pagination et le tri (`?page=1&limit=20`)
 - [ ] Ajouter le champ `imageUrl` sur `src/perso/Perso.js`
 
 ### Nouvelles ressources & sécurité (1 branche par feature)
-- [ ] (`feat/memoires`) Concevoir le MCD de `Memoire` (relation avec `Perso`) + créer `src/memoire/` et `/api/memoires`
-- [ ] (`feat/creatures`) Concevoir le MCD de `Creature` (Créatures du Cauchemar) + créer `src/creature/` et `/api/creatures`
-- [ ] (`feat/securite-cors-auth`) Activer `cors` dans `server.js` + protéger `POST`, `PATCH`, `DELETE` dans `src/security/` (`401`)
+- [ ] (`feat/memoires`, `#7`) Concevoir le MCD de `Memoire` (relation avec `Perso`) + créer `src/memoire/` et `/api/memoires`
+- [ ] (`feat/creatures`, `#8`) Concevoir le MCD de `Creature` (Créatures du Cauchemar) + créer `src/creature/` et `/api/creatures`
+- [ ] (`feat/securite-cors-auth`, `#9`) Activer `cors` dans `server.js` + protéger `POST`, `PATCH`, `DELETE` dans `src/security/` (`401`)
 
-### `docs-swagger-auto` — Documentation API automatique
+### `docs/swagger-auto` — Documentation API automatique (`#10`)
 - [ ] Passer la documentation Swagger sur `swagger-jsdoc` avec des `tags` par ressource (`Persos`, `Mémoires`, `Créatures`)
 
 ---
