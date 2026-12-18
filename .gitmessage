@@ -1,0 +1,15 @@
+# <type>(<scope>): <titre court a l'imperatif, max 72 caracteres>
+#
+# - Expliquer ce qui a ete ajoute, modifie ou corrige
+# - Preciser l'impact ou les fichiers/tests associes si utile
+#
+# Closes #<numero_issue>
+#
+# Types autorises :
+#   feat     : nouvelle fonctionnalite (ex: feat(memoire): ajouter le CRUD des memoires)
+#   fix      : correction de bug
+#   refactor : refonte de code sans changer le comportement
+#   docs     : documentation (README, Kanban, Swagger, PDF)
+#   test     : ajout ou correction de tests
+#   chore    : maintenance, config, dependances, outillage
+#   ci       : workflow GitHub Actions
