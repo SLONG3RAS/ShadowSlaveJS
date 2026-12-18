@@ -1,17 +1,9 @@
 const mongoose = require("mongoose");
+const { RangShadowSlave, RANGS_VALIDES } = require("./RangShadowSlave");
 
-const RANGS_SHADOW_SLAVE = [
-  "Dormant",
-  "Éveillé",
-  "Ascendant",
-  "Transcendant",
-  "Suprême",
-  "Sacré",
-  "Divin",
-  "Inconnu",
-];
-
-// Définition du Schéma d'un personnage de Shadow Slave
+/**
+ * Entité Mongoose représentant un personnage de Shadow Slave.
+ */
 const persoSchema = new mongoose.Schema(
   {
     nom: {
@@ -26,16 +18,16 @@ const persoSchema = new mongoose.Schema(
     },
     vraiNom: {
       type: String,
-      default: "Inconnu",
+      default: RangShadowSlave.INCONNU,
       trim: true,
     },
     rangAme: {
       type: String,
       enum: {
-        values: RANGS_SHADOW_SLAVE,
-        message: `Rang d'âme invalide. Valeurs possibles : ${RANGS_SHADOW_SLAVE.join(", ")}`,
+        values: RANGS_VALIDES,
+        message: `Rang d'âme invalide. Valeurs possibles : ${RANGS_VALIDES.join(", ")}`,
       },
-      default: "Dormant",
+      default: RangShadowSlave.DORMANT,
     },
     aspect: {
       type: String,
@@ -45,14 +37,14 @@ const persoSchema = new mongoose.Schema(
     rangAspect: {
       type: String,
       enum: {
-        values: RANGS_SHADOW_SLAVE,
-        message: `Rang d'aspect invalide. Valeurs possibles : ${RANGS_SHADOW_SLAVE.join(", ")}`,
+        values: RANGS_VALIDES,
+        message: `Rang d'aspect invalide. Valeurs possibles : ${RANGS_VALIDES.join(", ")}`,
       },
-      default: "Inconnu",
+      default: RangShadowSlave.INCONNU,
     },
     defaut: {
       type: String,
-      default: "Inconnu",
+      default: RangShadowSlave.INCONNU,
       trim: true,
     },
     affiliation: {
@@ -67,9 +59,10 @@ const persoSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true, // Ajoute automatiquement createdAt et updatedAt
+    timestamps: true,
   },
 );
 
-// Exportation du Modèle (créera la collection 'persos' dans MongoDB)
-module.exports = mongoose.model("Perso", persoSchema);
+const Perso = mongoose.model("Perso", persoSchema);
+
+module.exports = Perso;

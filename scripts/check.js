@@ -30,11 +30,21 @@ console.log(`OK : ${jsFiles.length} fichier(s) JS valide(s).`);
 const swaggerPath = path.join(ROOT, "swagger.json");
 const swagger = JSON.parse(fs.readFileSync(swaggerPath, "utf8"));
 if (!swagger.openapi || !swagger.info || !swagger.paths) {
-  throw new Error("swagger.json invalide : champs openapi, info ou paths manquants.");
+  throw new Error(
+    "swagger.json invalide : champs openapi, info ou paths manquants.",
+  );
 }
 console.log("OK : swagger.json valide.");
 
-// 3. Vérifier que les modèles et routes se chargent sans erreur
-require(path.join(ROOT, "models", "Perso.js"));
-require(path.join(ROOT, "routes", "persoRoutes.js"));
-console.log("OK : modèles et routes chargés avec succès.");
+// 3. Vérifier que l'application et le package src/perso se chargent sans erreur
+require(path.join(ROOT, "server.js"));
+require(path.join(ROOT, "src", "perso", "RangShadowSlave.js"));
+require(path.join(ROOT, "src", "perso", "Perso.js"));
+require(path.join(ROOT, "src", "perso", "PersoRepository.js"));
+require(path.join(ROOT, "src", "perso", "CreerPersoRequest.js"));
+require(path.join(ROOT, "src", "perso", "ModifierPersoRequest.js"));
+require(path.join(ROOT, "src", "perso", "PersoResponse.js"));
+require(path.join(ROOT, "src", "perso", "PersoService.js"));
+require(path.join(ROOT, "src", "perso", "PersoController.js"));
+require(path.join(ROOT, "src", "perso", "persoRoutes.js"));
+console.log("OK : architecture MCD par features chargée avec succès.");
