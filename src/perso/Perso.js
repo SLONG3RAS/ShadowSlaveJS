@@ -1,15 +1,5 @@
 const mongoose = require("mongoose");
-
-const RANGS_SHADOW_SLAVE = [
-  "Dormant",
-  "Éveillé",
-  "Ascendant",
-  "Transcendant",
-  "Suprême",
-  "Sacré",
-  "Divin",
-  "Inconnu",
-];
+const { RangShadowSlave, RANGS_VALIDES } = require("./RangShadowSlave");
 
 /**
  * Entité Mongoose représentant un personnage de Shadow Slave.
@@ -28,16 +18,16 @@ const persoSchema = new mongoose.Schema(
     },
     vraiNom: {
       type: String,
-      default: "Inconnu",
+      default: RangShadowSlave.INCONNU,
       trim: true,
     },
     rangAme: {
       type: String,
       enum: {
-        values: RANGS_SHADOW_SLAVE,
-        message: `Rang d'âme invalide. Valeurs possibles : ${RANGS_SHADOW_SLAVE.join(", ")}`,
+        values: RANGS_VALIDES,
+        message: `Rang d'âme invalide. Valeurs possibles : ${RANGS_VALIDES.join(", ")}`,
       },
-      default: "Dormant",
+      default: RangShadowSlave.DORMANT,
     },
     aspect: {
       type: String,
@@ -47,14 +37,14 @@ const persoSchema = new mongoose.Schema(
     rangAspect: {
       type: String,
       enum: {
-        values: RANGS_SHADOW_SLAVE,
-        message: `Rang d'aspect invalide. Valeurs possibles : ${RANGS_SHADOW_SLAVE.join(", ")}`,
+        values: RANGS_VALIDES,
+        message: `Rang d'aspect invalide. Valeurs possibles : ${RANGS_VALIDES.join(", ")}`,
       },
-      default: "Inconnu",
+      default: RangShadowSlave.INCONNU,
     },
     defaut: {
       type: String,
-      default: "Inconnu",
+      default: RangShadowSlave.INCONNU,
       trim: true,
     },
     affiliation: {
@@ -75,4 +65,4 @@ const persoSchema = new mongoose.Schema(
 
 const Perso = mongoose.model("Perso", persoSchema);
 
-module.exports = { Perso, RANGS_SHADOW_SLAVE };
+module.exports = Perso;

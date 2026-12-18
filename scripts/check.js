@@ -36,12 +36,15 @@ if (!swagger.openapi || !swagger.info || !swagger.paths) {
 }
 console.log("OK : swagger.json valide.");
 
-// 3. Vérifier que le serveur et l'architecture par features se chargent sans erreur
+// 3. Vérifier que l'application et le package src/perso se chargent sans erreur
 require(path.join(ROOT, "server.js"));
-require(path.join(ROOT, "src", "features", "perso", "perso.model.js"));
-require(path.join(ROOT, "src", "features", "perso", "perso.dto.js"));
-require(path.join(ROOT, "src", "features", "perso", "perso.repository.js"));
-require(path.join(ROOT, "src", "features", "perso", "perso.service.js"));
-require(path.join(ROOT, "src", "features", "perso", "perso.controller.js"));
-require(path.join(ROOT, "src", "features", "perso", "perso.routes.js"));
-console.log("OK : architecture par features chargée avec succès.");
+require(path.join(ROOT, "src", "perso", "RangShadowSlave.js"));
+require(path.join(ROOT, "src", "perso", "Perso.js"));
+require(path.join(ROOT, "src", "perso", "PersoRepository.js"));
+require(path.join(ROOT, "src", "perso", "CreerPersoRequest.js"));
+require(path.join(ROOT, "src", "perso", "ModifierPersoRequest.js"));
+require(path.join(ROOT, "src", "perso", "PersoResponse.js"));
+require(path.join(ROOT, "src", "perso", "PersoService.js"));
+require(path.join(ROOT, "src", "perso", "PersoController.js"));
+require(path.join(ROOT, "src", "perso", "persoRoutes.js"));
+console.log("OK : architecture MCD par features chargée avec succès.");

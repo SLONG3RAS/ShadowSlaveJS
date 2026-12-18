@@ -1,10 +1,9 @@
 require("dotenv").config();
 const express = require("express");
-const swaggerUi = require("swagger-ui-express");
-const swaggerDocument = require("./swagger.json");
-const connectDB = require("./src/config/database");
-const persoRoutes = require("./src/features/perso/perso.routes");
-const errorHandler = require("./src/middlewares/errorHandler");
+const connectDB = require("./src/common/database");
+const setupOpenApi = require("./src/common/OpenApiConfig");
+const gestionExceptionHandler = require("./src/common/GestionExceptionHandler");
+const persoRoutes = require("./src/perso/persoRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -18,14 +17,14 @@ app.get("/", (req, res) => {
     .json({ message: "Bienvenue sur l'API officielle de Shadow Slave !" });
 });
 
-// Routes par features
+// Routes par features (comme src/perso, src/memoire, etc.)
 app.use("/api/perso", persoRoutes);
 
-// Documentation Swagger UI
-app.use("/swagger-ui", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+// Configuration Swagger / OpenAPI
+setupOpenApi(app);
 
-// Middleware global de gestion d'erreurs (toujours après les routes)
-app.use(errorHandler);
+// Gestionnaire global d'erreurs (équivalent @RestControllerAdvice)
+app.use(gestionExceptionHandler);
 
 async function startServer() {
   try {

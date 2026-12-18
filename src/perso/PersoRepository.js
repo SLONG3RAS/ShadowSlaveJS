@@ -1,7 +1,7 @@
-const { Perso } = require("./perso.model");
+const Perso = require("./Perso");
 
 /**
- * Repository d'accès aux données MongoDB pour les personnages.
+ * Repository d'accès MongoDB pour les personnages (équivalent JpaRepository).
  */
 class PersoRepository {
   findAll(filtre = {}) {
@@ -10,6 +10,10 @@ class PersoRepository {
 
   findById(id) {
     return Perso.findById(id);
+  }
+
+  existsByNom(nom) {
+    return Perso.exists({ nom });
   }
 
   create(data) {
@@ -28,4 +32,7 @@ class PersoRepository {
   }
 }
 
-module.exports = new PersoRepository();
+module.exports = {
+  PersoRepository,
+  persoRepository: new PersoRepository(),
+};

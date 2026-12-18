@@ -1,5 +1,5 @@
 /**
- * Erreur applicative HTTP permettant de transporter un statut et des détails.
+ * Erreur métier / HTTP transportant le statut et les détails.
  */
 class AppError extends Error {
   constructor(message, statusCode = 400, details = null) {

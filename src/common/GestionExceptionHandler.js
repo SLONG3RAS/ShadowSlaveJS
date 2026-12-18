@@ -1,14 +1,14 @@
-const AppError = require("../utils/AppError");
+const AppError = require("./AppError");
 
 /**
- * Middleware global de gestion des erreurs Express.
- * Uniformise les réponses 400, 404, 409 et 500 sur toute l'API.
+ * Gestionnaire global des exceptions (équivalent @RestControllerAdvice).
+ * Centralise les réponses 400, 404, 409 et 500.
  */
-function errorHandler(err, req, res, _next) {
+function gestionExceptionHandler(err, req, res, _next) {
   if (err instanceof AppError) {
-    const body = { erreur: err.message };
-    if (err.details) body.details = err.details;
-    return res.status(err.statusCode).json(body);
+    const payload = { erreur: err.message };
+    if (err.details) payload.details = err.details;
+    return res.status(err.statusCode).json(payload);
   }
 
   if (err.code === 11000) {
@@ -19,7 +19,10 @@ function errorHandler(err, req, res, _next) {
   }
 
   if (err.name === "ValidationError") {
-    return res.status(400).json({ erreur: err.message });
+    return res.status(400).json({
+      erreur: "Données invalides (400)",
+      details: err.message,
+    });
   }
 
   if (err.name === "CastError") {
@@ -34,4 +37,4 @@ function errorHandler(err, req, res, _next) {
   });
 }
 
-module.exports = errorHandler;
+module.exports = gestionExceptionHandler;
