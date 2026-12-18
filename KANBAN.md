@@ -5,16 +5,14 @@
 
 ---
 
-## Terminé (Sur `main` via PR #1)
+## Terminé (Sur `main`)
 
 - [x] Initialiser le projet Node.js / Express (`package.json`, `server.js`)
-- [x] Configurer `.gitignore`, `.env.example` et Docker Compose pour MongoDB (`compose.yml`)
-- [x] Concevoir le modèle Mongoose `Perso` adapté à *Shadow Slave* (`models/Perso.js`)
-- [x] Implémenter les routes CRUD `/api/perso` (`GET`, `GET /:id`, `POST`, `PATCH`, `DELETE`) avec gestion `400`, `404`, `409`
-- [x] Mettre en place Swagger UI (`/swagger-ui`) et `swagger.json` détaillé
-- [x] Rédiger la feuille de route en PDF (`docs/procedures-shadow-slave.pdf`)
-- [x] Ajouter la CI GitHub Actions (`check-api`) sur les PR et le hook local `pre-push`
-- [x] Pousser et fusionner la base initiale sur GitHub (PR #1) + créer les branches `chore`, `feat/perso`, `feat/api`, `docs`
+- [x] Configurer `.gitignore`, `.env.example`, Dependabot et Docker Compose pour MongoDB (`compose.yml`)
+- [x] Mettre en place l'architecture MCD par features (`src/common/`, `src/perso/` : Enum, Model, Repository, DTOs, Service, Controller, Routes)
+- [x] Ajouter les tests unitaires et contrôleur dans `tests/perso/` (`node --test`)
+- [x] Mettre en place Swagger UI (`/swagger-ui`), `swagger.json`, CI GitHub Actions (`check-api`) et hook `pre-push`
+- [x] Rédiger le `README.md` complet et les 6 guides PDF détaillés (`docs/procedures/`)
 
 ---
 
@@ -27,20 +25,18 @@
 
 ## À faire — Back-end API
 
-### `feat/perso` — Recherche, filtres et pagination
+### `feat/perso-recherche-pagination` — Recherche, filtres et pagination
 - [ ] Ajouter la recherche par `nom` et `surnoms` (`GET /api/perso?search=Sunny`)
 - [ ] Ajouter des filtres combinables (`rangAme`, `rangAspect`, `affiliation`)
 - [ ] Ajouter la pagination et le tri (`?page=1&limit=20`)
-- [ ] Ajouter le champ `imageUrl` sur `models/Perso.js`
+- [ ] Ajouter le champ `imageUrl` sur `src/perso/Perso.js`
 
-### `feat/api` — Nouvelles ressources & sécurité
-- [ ] Concevoir le MCD de `Memoire` (relation avec `Perso`) + créer `models/Memoire.js` et `/api/memoires`
-- [ ] Concevoir le MCD de `Creature` (Créatures du Cauchemar) + créer `models/Creature.js` et `/api/creatures`
-- [ ] Activer `cors` dans `server.js` pour le futur front-end
-- [ ] Protéger `POST`, `PATCH` et `DELETE` avec une authentification (`401` si non autorisé)
+### Nouvelles ressources & sécurité (1 branche par feature)
+- [ ] (`feat/memoires`) Concevoir le MCD de `Memoire` (relation avec `Perso`) + créer `src/memoire/` et `/api/memoires`
+- [ ] (`feat/creatures`) Concevoir le MCD de `Creature` (Créatures du Cauchemar) + créer `src/creature/` et `/api/creatures`
+- [ ] (`feat/securite-cors-auth`) Activer `cors` dans `server.js` + protéger `POST`, `PATCH`, `DELETE` dans `src/security/` (`401`)
 
-### `docs` — Documentation du projet & API automatique
-- [x] Rédiger le `README.md` complet du projet (`README.md`)
+### `docs-swagger-auto` — Documentation API automatique
 - [ ] Passer la documentation Swagger sur `swagger-jsdoc` avec des `tags` par ressource (`Persos`, `Mémoires`, `Créatures`)
 
 ---
