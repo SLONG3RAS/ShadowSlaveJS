@@ -30,11 +30,18 @@ console.log(`OK : ${jsFiles.length} fichier(s) JS valide(s).`);
 const swaggerPath = path.join(ROOT, "swagger.json");
 const swagger = JSON.parse(fs.readFileSync(swaggerPath, "utf8"));
 if (!swagger.openapi || !swagger.info || !swagger.paths) {
-  throw new Error("swagger.json invalide : champs openapi, info ou paths manquants.");
+  throw new Error(
+    "swagger.json invalide : champs openapi, info ou paths manquants.",
+  );
 }
 console.log("OK : swagger.json valide.");
 
-// 3. Vérifier que les modèles et routes se chargent sans erreur
-require(path.join(ROOT, "models", "Perso.js"));
-require(path.join(ROOT, "routes", "persoRoutes.js"));
-console.log("OK : modèles et routes chargés avec succès.");
+// 3. Vérifier que le serveur et l'architecture par features se chargent sans erreur
+require(path.join(ROOT, "server.js"));
+require(path.join(ROOT, "src", "features", "perso", "perso.model.js"));
+require(path.join(ROOT, "src", "features", "perso", "perso.dto.js"));
+require(path.join(ROOT, "src", "features", "perso", "perso.repository.js"));
+require(path.join(ROOT, "src", "features", "perso", "perso.service.js"));
+require(path.join(ROOT, "src", "features", "perso", "perso.controller.js"));
+require(path.join(ROOT, "src", "features", "perso", "perso.routes.js"));
+console.log("OK : architecture par features chargée avec succès.");

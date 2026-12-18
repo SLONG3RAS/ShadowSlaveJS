@@ -11,7 +11,9 @@ const RANGS_SHADOW_SLAVE = [
   "Inconnu",
 ];
 
-// Définition du Schéma d'un personnage de Shadow Slave
+/**
+ * Entité Mongoose représentant un personnage de Shadow Slave.
+ */
 const persoSchema = new mongoose.Schema(
   {
     nom: {
@@ -67,9 +69,10 @@ const persoSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true, // Ajoute automatiquement createdAt et updatedAt
+    timestamps: true,
   },
 );
 
-// Exportation du Modèle (créera la collection 'persos' dans MongoDB)
-module.exports = mongoose.model("Perso", persoSchema);
+const Perso = mongoose.model("Perso", persoSchema);
+
+module.exports = { Perso, RANGS_SHADOW_SLAVE };
