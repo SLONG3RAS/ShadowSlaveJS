@@ -1,0 +1,396 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API Shadow Slave",
+    "version": "1.0.0",
+    "description": "Documentation de l'API Shadow Slave en français"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "Erreur": {
+        "type": "object",
+        "properties": {
+          "erreur": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/perso": {
+      "get": {
+        "summary": "Récupérer tous les personnages",
+        "parameters": [
+          {
+            "name": "rangAspect",
+            "in": "query",
+            "required": false,
+            "description": "Filtrer par rang d'Aspect",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Dormant",
+                "Éveillé",
+                "Ascendant",
+                "Transcendant",
+                "Suprême",
+                "Sacré",
+                "Divin",
+                "Inconnu"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Liste des personnages récupérée avec succès."
+          },
+          "400": {
+            "description": "Paramètre de filtre `rangAspect` invalide : la valeur ne fait pas partie des rangs officiels de Shadow Slave.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Erreur" },
+                "example": {
+                  "erreur": "Requête invalide (400)",
+                  "details": "Le filtre rangAspect doit être l'un des suivants : Dormant, Éveillé, Ascendant, Transcendant, Suprême, Sacré, Divin, Inconnu."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur lors de la récupération des personnages."
+          }
+        }
+      },
+      "post": {
+        "summary": "Ajouter un nouveau personnage",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["nom", "aspect"],
+                "properties": {
+                  "nom": { "type": "string", "example": "Sunless" },
+                  "surnoms": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "example": ["Sunny", "Mongrel"]
+                  },
+                  "vraiNom": {
+                    "type": "string",
+                    "example": "Perdu de la lumière"
+                  },
+                  "rangAme": {
+                    "type": "string",
+                    "enum": [
+                      "Dormant",
+                      "Éveillé",
+                      "Ascendant",
+                      "Transcendant",
+                      "Suprême",
+                      "Sacré",
+                      "Divin",
+                      "Inconnu"
+                    ],
+                    "example": "Dormant"
+                  },
+                  "aspect": {
+                    "type": "string",
+                    "example": "Esclave de l'ombre"
+                  },
+                  "rangAspect": {
+                    "type": "string",
+                    "enum": [
+                      "Dormant",
+                      "Éveillé",
+                      "Ascendant",
+                      "Transcendant",
+                      "Suprême",
+                      "Sacré",
+                      "Divin",
+                      "Inconnu"
+                    ],
+                    "example": "Divin"
+                  },
+                  "defaut": {
+                    "type": "string",
+                    "example": "Ne peut pas mentir"
+                  },
+                  "affiliation": {
+                    "type": "string",
+                    "example": "Cohorte de Nephis"
+                  },
+                  "description": {
+                    "type": "string",
+                    "example": "Jeune homme des faubourgs devenu porteur d'un Aspect Divin."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Personnage créé avec succès dans la base de données."
+          },
+          "400": {
+            "description": "Données invalides ou incomplètes : champ obligatoire manquant (`nom` ou `aspect`) ou rang invalide (`rangAme` / `rangAspect`).",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Erreur" },
+                "example": {
+                  "erreur": "Données invalides (400)",
+                  "details": "Le nom et l'aspect sont obligatoires, et les rangs doivent appartenir aux rangs officiels de Shadow Slave."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Non autorisé : authentification requise (jeton d'accès ou clé API manquant, expiré ou invalide) pour créer un personnage.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Erreur" },
+                "example": {
+                  "erreur": "Non autorisé (401)",
+                  "details": "Authentification requise : veuillez fournir un jeton ou une clé API valide."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflit : un personnage portant exactement ce nom existe déjà dans la base de données.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Erreur" },
+                "example": {
+                  "erreur": "Conflit de données (409)",
+                  "details": "Un personnage avec ce nom existe déjà dans la base de données."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/perso/{id}": {
+      "get": {
+        "summary": "Récupérer un personnage par son _id MongoDB",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Identifiant MongoDB (_id) du personnage (24 caractères hexadécimaux)",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Personnage trouvé et renvoyé."
+          },
+          "400": {
+            "description": "Format d'identifiant MongoDB (`_id`) invalide : l'ID fourni ne respecte pas le format ObjectId (24 caractères hexadécimaux).",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Erreur" },
+                "example": {
+                  "erreur": "Identifiant invalide (400)",
+                  "details": "Le format de l'_id MongoDB fourni est invalide (24 caractères hexadécimaux attendus)."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource introuvable : aucun personnage ne correspond à cet `_id` dans la base de données.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Erreur" },
+                "example": {
+                  "erreur": "Personnage introuvable (404)",
+                  "details": "Aucun personnage trouvé avec l'identifiant fourni."
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Modifier un personnage par son _id MongoDB",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Identifiant MongoDB (_id) du personnage",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nom": { "type": "string" },
+                  "surnoms": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  },
+                  "vraiNom": { "type": "string" },
+                  "rangAme": {
+                    "type": "string",
+                    "enum": [
+                      "Dormant",
+                      "Éveillé",
+                      "Ascendant",
+                      "Transcendant",
+                      "Suprême",
+                      "Sacré",
+                      "Divin",
+                      "Inconnu"
+                    ]
+                  },
+                  "aspect": { "type": "string" },
+                  "rangAspect": {
+                    "type": "string",
+                    "enum": [
+                      "Dormant",
+                      "Éveillé",
+                      "Ascendant",
+                      "Transcendant",
+                      "Suprême",
+                      "Sacré",
+                      "Divin",
+                      "Inconnu"
+                    ]
+                  },
+                  "defaut": { "type": "string" },
+                  "affiliation": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Personnage mis à jour avec succès."
+          },
+          "400": {
+            "description": "Requête invalide : format d'identifiant MongoDB invalide ou valeurs de champs non conformes au schéma.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Erreur" },
+                "example": {
+                  "erreur": "Mise à jour invalide (400)",
+                  "details": "Identifiant MongoDB invalide ou valeur de champ refusée par le schéma."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Non autorisé : authentification requise (jeton d'accès ou clé API manquant, expiré ou invalide) pour modifier un personnage.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Erreur" },
+                "example": {
+                  "erreur": "Non autorisé (401)",
+                  "details": "Authentification requise : veuillez fournir un jeton ou une clé API valide."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource introuvable : aucun personnage ne correspond à cet `_id`, modification impossible.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Erreur" },
+                "example": {
+                  "erreur": "Personnage introuvable (404)",
+                  "details": "Impossible de modifier : aucun personnage trouvé avec cet identifiant."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflit : le nouveau nom choisi appartient déjà à un autre personnage.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Erreur" },
+                "example": {
+                  "erreur": "Conflit de données (409)",
+                  "details": "Ce nom de personnage est déjà utilisé par une autre fiche."
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Supprimer un personnage par son _id MongoDB",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Identifiant MongoDB (_id) du personnage",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Personnage supprimé avec succès."
+          },
+          "400": {
+            "description": "Format d'identifiant MongoDB (`_id`) invalide : l'ID fourni ne respecte pas le format ObjectId.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Erreur" },
+                "example": {
+                  "erreur": "Identifiant invalide (400)",
+                  "details": "Le format de l'_id MongoDB fourni est invalide."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Non autorisé : authentification requise (jeton d'accès ou clé API manquant, expiré ou invalide) pour supprimer un personnage.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Erreur" },
+                "example": {
+                  "erreur": "Non autorisé (401)",
+                  "details": "Authentification requise : veuillez fournir un jeton ou une clé API valide."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource introuvable : aucun personnage ne correspond à cet `_id`, suppression impossible.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Erreur" },
+                "example": {
+                  "erreur": "Personnage introuvable (404)",
+                  "details": "Impossible de supprimer : aucun personnage trouvé avec cet identifiant."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
