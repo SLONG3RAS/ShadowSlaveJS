@@ -1,6 +1,6 @@
 # ShadowSlaveJS — API Wiki Shadow Slave (FR)
 
-API REST en **Node.js / Express** et **MongoDB (Mongoose)** destinée à alimenter un **wiki (fandom) en français dédié au light novel *Shadow Slave***, accessible sur site web responsive (PC, tablette, téléphone) et pensable en application mobile (PWA / natif).
+API REST en **Node.js / Express** et **MongoDB (Mongoose)** organisée en **architecture MCD par features** (inspirée de Spring Boot), destinée à alimenter un **wiki (fandom) en français dédié au light novel *Shadow Slave***, accessible sur site web responsive (PC, tablette, téléphone) et déclinable en application mobile (PWA / natif).
 
 ---
 
@@ -8,9 +8,10 @@ API REST en **Node.js / Express** et **MongoDB (Mongoose)** destinée à aliment
 
 - **Back-end :** Node.js, Express 5 (`express`)
 - **Base de données :** MongoDB + Mongoose (`mongoose`), conteneurisée en local via Docker Compose (`compose.yml`)
+- **Architecture :** MCD par features (`src/common/`, `src/perso/`, tests unitaires & contrôleur avec `node --test`)
 - **Documentation API :** Swagger UI (`swagger-ui-express`, `swagger.json`)
 - **Qualité & Automatisation :**
-  - Script de vérification (`npm run check` via `scripts/check.js`)
+  - Vérifications & tests (`npm run check` via `scripts/check.js` + `node --test`)
   - CI GitHub Actions (`check-api`) exécutée sur chaque Pull Request vers `main`
   - Dependabot (`.github/dependabot.yml`) pour les mises à jour `npm` et `github-actions`
   - Hook Git local (`pre-push`) bloquant tout push direct vers `main`
@@ -22,23 +23,40 @@ API REST en **Node.js / Express** et **MongoDB (Mongoose)** destinée à aliment
 ```text
 ShadowSlaveJS/
 ├── .github/
-│   ├── dependabot.yml          # Mises à jour automatiques npm & GitHub Actions
-│   └── workflows/ci.yml        # CI exécutée sur les Pull Requests vers main
-├── .githooks/pre-push          # Empêche le push direct sur main en local
+│   ├── dependabot.yml              # Mises à jour automatiques npm & GitHub Actions
+│   └── workflows/ci.yml            # CI exécutée sur les Pull Requests vers main
+├── .githooks/pre-push              # Empêche le push direct sur main en local
 ├── docs/
-│   └── procedures-shadow-slave.pdf  # Feuille de route et procédures du projet
-├── models/
-│   └── Perso.js                # Schéma Mongoose des personnages Shadow Slave
-├── routes/
-│   └── persoRoutes.js          # Routes CRUD /api/perso
+│   └── procedures/                 # 6 guides pratiques pas à pas au format PDF
 ├── scripts/
-│   └── check.js                # Vérification syntaxe JS, swagger.json et modules
-├── .env.example                # Exemple de variables d'environnement
-├── compose.yml                 # Service MongoDB Docker Compose avec volume persistant
-├── KANBAN.md                   # Suivi des tâches par branches/features
+│   └── check.js                    # Vérification syntaxe JS, swagger.json et modules
+├── src/
+│   ├── common/                     # Briques transverses (erreurs, DB, OpenAPI)
+│   │   ├── AppError.js
+│   │   ├── GestionExceptionHandler.js
+│   │   ├── OpenApiConfig.js
+│   │   ├── database.js
+│   │   └── pickFields.js
+│   └── perso/                      # Feature Personnages (MCD par couches)
+│       ├── RangShadowSlave.js      # Enum des rangs officiels de Shadow Slave
+│       ├── Perso.js                # Entity / Schéma Mongoose
+│       ├── PersoRepository.js      # Accès base de données MongoDB
+│       ├── CreerPersoRequest.js    # DTO d'entrée (POST)
+│       ├── ModifierPersoRequest.js # DTO d'entrée (PATCH)
+│       ├── PersoResponse.js        # DTO de sortie (.from)
+│       ├── PersoService.js         # Logique métier
+│       ├── PersoController.js      # Contrôleur HTTP
+│       └── persoRoutes.js          # Routes Express (/api/perso)
+├── tests/
+│   └── perso/                      # Tests unitaires et contrôleur (node --test)
+│       ├── PersoService.test.js
+│       └── PersoController.test.js
+├── .env.example                    # Exemple de variables d'environnement
+├── compose.yml                     # Service MongoDB Docker Compose avec volume persistant
+├── KANBAN.md                       # Suivi des tâches par branches/features
 ├── package.json
-├── server.js                   # Point d'entrée Express + connexion MongoDB + Swagger
-└── swagger.json                # Spécification OpenAPI 3.0 de l'API
+├── server.js                       # Point d'entrée Express
+└── swagger.json                    # Spécification OpenAPI 3.0 de l'API
 ```
 
 ---
@@ -57,7 +75,6 @@ npm install
 ```
 
 ### 3. Configurer les variables d'environnement
-Copie le fichier d'exemple pour créer ton `.env` :
 ```bash
 cp .env.example .env
 ```
@@ -97,25 +114,37 @@ Codes HTTP gérés : `200`, `201`, `400` (validation / ObjectId invalide), `404`
 
 ---
 
-## Vérifications et workflow Git
+## Tests, vérifications et workflow Git
 
 ```bash
-# Vérifier la syntaxe JS, swagger.json et le chargement des modules
+# Lancer les tests unitaires et contrôleur (node --test)
+npm test
+
+# Vérifier la syntaxe JS, swagger.json, les modules et lancer tous les tests
 npm run check
 ```
 
-Le dépôt suit un workflow **1 branche = 1 feature + Pull Request obligatoire vers `main`** :
+Le dépôt suit un workflow **1 nouvelle branche = 1 feature + Pull Request obligatoire vers `main`** :
 ```bash
-git checkout -b feat/ma-feature
+git checkout main && git pull
+git checkout -b feat/ma-nouvelle-feature
 # ... modifications et commits ...
-git push -u origin feat/ma-feature
+git push -u origin feat/ma-nouvelle-feature
 ```
 Ouvre ensuite une **Pull Request** vers `main` sur GitHub : la CI **`check-api`** doit passer au vert avant de pouvoir merger.
 
 ---
 
-## Suivi du projet
+## Procédures pas à pas (PDF) et suivi
 
-- Feuille de route détaillée : [docs/procedures-shadow-slave.pdf](docs/procedures-shadow-slave.pdf)
+| Guide | Fichier |
+| --- | --- |
+| **1. Tester l'API (MongoDB & Swagger)** | [01-tester-api-mongodb-swagger.pdf](docs/procedures/01-tester-api-mongodb-swagger.pdf) |
+| **2. Enrichir l'API (Recherche, Mémoires, Créatures)** | [02-enrichir-api-wiki-shadow-slave.pdf](docs/procedures/02-enrichir-api-wiki-shadow-slave.pdf) |
+| **3. Sécuriser l'API (CORS & Auth 401)** | [03-securiser-api-cors-auth.pdf](docs/procedures/03-securiser-api-cors-auth.pdf) |
+| **4. Site Web Wiki Responsive** | [04-site-web-wiki-responsive.pdf](docs/procedures/04-site-web-wiki-responsive.pdf) |
+| **5. Application Mobile (PWA & Natif)** | [05-application-mobile-pwa-natif.pdf](docs/procedures/05-application-mobile-pwa-natif.pdf) |
+| **6. Déploiement en ligne (Atlas, Render, Vercel)** | [06-deploiement-mise-en-ligne.pdf](docs/procedures/06-deploiement-mise-en-ligne.pdf) |
+
 - Kanban Markdown : [KANBAN.md](KANBAN.md)
 - Kanban GitHub Projects : [Shadow Slave wiki](https://github.com/users/SLONG3RAS/projects/3)
