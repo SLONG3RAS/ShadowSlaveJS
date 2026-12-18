@@ -39,7 +39,8 @@
 - [ ] Activer `cors` dans `server.js` pour le futur front-end
 - [ ] Protéger `POST`, `PATCH` et `DELETE` avec une authentification (`401` si non autorisé)
 
-### `docs` — Documentation API automatique
+### `docs` — Documentation du projet & API automatique
+- [x] Rédiger le `README.md` complet du projet (`README.md`)
 - [ ] Passer la documentation Swagger sur `swagger-jsdoc` avec des `tags` par ressource (`Persos`, `Mémoires`, `Créatures`)
 
 ---
