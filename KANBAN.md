@@ -12,7 +12,7 @@
 - [x] Mettre en place l'architecture MCD par features (`src/common/`, `src/perso/` : Enum, Model, Repository, DTOs, Service, Controller, Routes)
 - [x] Ajouter les tests unitaires et contrôleur dans `tests/perso/` (`node --test`)
 - [x] Mettre en place Swagger UI (`/swagger-ui`), `swagger.json`, CI GitHub Actions (`check-api`) et hook `pre-push`
-- [x] Rédiger le `README.md` complet et les 6 guides PDF détaillés (`docs/procedures/`)
+- [x] Rédiger le `README.md` complet et les guides PDF détaillés (`docs/procedures/`)
 - [x] Ajouter `.gitmessage` (Conventional Commits détaillés), `AGENTS.md` et nettoyer les anciennes branches mergées
 
 ---
@@ -54,6 +54,7 @@
 ## À faire — Mobile & Déploiement
 
 ### `chore` / Infrastructure & Déploiement
+- [ ] (`chore/dockerfile`, `#26`) Ajouter un `Dockerfile`, `.dockerignore` et le service `api` dans `compose.yml`
 - [ ] Configurer la base de données sur MongoDB Atlas (cluster gratuit M0)
 - [ ] Déployer l'API sur Render / Railway et le site web sur Vercel / Netlify
 

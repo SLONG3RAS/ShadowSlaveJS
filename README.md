@@ -27,7 +27,7 @@ ShadowSlaveJS/
 │   └── workflows/ci.yml            # CI exécutée sur les Pull Requests vers main
 ├── .githooks/pre-push              # Empêche le push direct sur main en local
 ├── docs/
-│   └── procedures/                 # 6 guides pratiques pas à pas au format PDF
+│   └── procedures/                 # 7 guides pratiques pas à pas au format PDF
 ├── scripts/
 │   └── check.js                    # Vérification syntaxe JS, swagger.json et modules
 ├── src/
@@ -145,6 +145,7 @@ Ouvre ensuite une **Pull Request** vers `main` sur GitHub : la CI **`check-api`*
 | **4. Site Web Wiki Responsive** | [04-site-web-wiki-responsive.pdf](docs/procedures/04-site-web-wiki-responsive.pdf) |
 | **5. Application Mobile (PWA & Natif)** | [05-application-mobile-pwa-natif.pdf](docs/procedures/05-application-mobile-pwa-natif.pdf) |
 | **6. Déploiement en ligne (Atlas, Render, Vercel)** | [06-deploiement-mise-en-ligne.pdf](docs/procedures/06-deploiement-mise-en-ligne.pdf) |
+| **7. Dockeriser l'API (Dockerfile & Compose)** | [07-dockeriser-api-dockerfile.pdf](docs/procedures/07-dockeriser-api-dockerfile.pdf) |
 
 - Kanban Markdown : [KANBAN.md](KANBAN.md)
 - Kanban GitHub Projects : [Shadow Slave wiki](https://github.com/users/SLONG3RAS/projects/3)
